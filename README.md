@@ -176,3 +176,7 @@ El protocolo no tiene cifrado ni autenticación. Quien conozca la identidad del 
 | `could not enter raw repl` | La ESP32 se reinicia al abrir el puerto. Agregar `sleep 2` después de `connect` |
 | `esptool` da errores de lectura | Bajar la velocidad a 230400 |
 | Se envía, pero el ventilador no responde | La identidad, la antena, y que el ventilador tenga corriente |
+
+## Licencia
+
+[MIT](LICENSE)

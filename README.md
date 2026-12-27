@@ -68,6 +68,10 @@ Quedan un ventilador de 6 velocidades con dirección, una luz, un botón por cad
 
 ### Panel de Home Assistant
 
+<img src="imagenes/panel-home-assistant.png" width="480" alt="Panel de Home Assistant con la velocidad del ventilador y cinco botones de luz">
+
+La guía paso a paso está en [Usarlo en Home Assistant](docs/home-assistant.md). Los archivos son:
+
 - [`homeassistant/script.yaml`](homeassistant/script.yaml): script `ventilador_luz`, con los modos prender, apagar, noche, blanca y cálida.
 - [`homeassistant/tarjetas.yaml`](homeassistant/tarjetas.yaml): una tarjeta con la velocidad y otra con los cinco botones de luz.
 

@@ -17,6 +17,10 @@ control remoto ─────────433,92 MHz────────┘
 
 Funciona con un Codini VIATB42DIB / VIATB42DIN, cuyo control dice `XM-7508` y lleva un chip `DHS16RF`. Otros ventiladores con ese chip pueden usar el mismo formato, pero no se probó.
 
+<img src="imagenes/placa-del-control.jpg" width="320" alt="Placa del control remoto, con el chip DHS16RF y el cristal de 13,560 MHz al lado">
+
+La placa del control. El cristal de 13,560 MHz, al lado del chip, da la pista de la frecuencia: 13,56 × 32 = 433,92.
+
 | Parte | Probado con el ventilador |
 |---|---|
 | Prender y apagar la luz, velocidades, apagado | Sí |
@@ -30,6 +34,10 @@ Funciona con un Codini VIATB42DIB / VIATB42DIN, cuyo control dice `XM-7508` y ll
 - Una ESP32 común (se usó una ESP32-D0WDQ6 de 4 MB).
 - Un módulo SX1278 de **433 MHz** con antena (se usó un XL1278-SMT). Un SX1262 no sirve: no transmite en OOK.
 - Una fuente USB de 5 V y 1 A.
+
+<img src="imagenes/modulo-sx1278.jpg" width="320" alt="Módulo XL1278-SMT visto desde atrás, con los nombres de los pines, los cables soldados y la antena de resorte">
+
+El módulo XL1278-SMT, con los nombres de los pines y la antena de resorte. En esta foto no todos los pines tienen cable: la conexión completa está en la tabla que sigue.
 
 ## Conexión
 

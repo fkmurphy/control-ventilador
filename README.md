@@ -177,6 +177,10 @@ El protocolo no tiene cifrado ni autenticación. Quien conozca la identidad del 
 | `esptool` da errores de lectura | Bajar la velocidad a 230400 |
 | Se envía, pero el ventilador no responde | La identidad, la antena, y que el ventilador tenga corriente |
 
+## Aclaración
+
+Proyecto independiente, sin relación con Codini ni respaldo de la marca. El nombre se usa sólo para indicar con qué ventilador se probó.
+
 ## Licencia
 
 [MIT](LICENSE)

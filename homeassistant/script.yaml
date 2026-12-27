@@ -1,0 +1,45 @@
+ventilador_luz:
+  alias: "Ventilador: luz"
+  icon: mdi:ceiling-fan-light
+  mode: restart
+  fields:
+    modo:
+      name: Modo
+      required: true
+      selector:
+        select:
+          options: [prender, apagar, noche, blanca, calida]
+  sequence:
+    - if: "{{ modo == 'apagar' }}"
+      then:
+        - action: switch.turn_off
+          target:
+            entity_id: switch.dormitorio_ventilador_de_techo_luz
+        - stop: Luz apagada
+    - if:
+        - condition: state
+          entity_id: switch.dormitorio_ventilador_de_techo_luz
+          state: "off"
+      then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.dormitorio_ventilador_de_techo_luz
+        - delay:
+            milliseconds: 700
+    - if: "{{ modo in ['noche', 'calida', 'blanca'] }}"
+      then:
+        - action: button.press
+          target:
+            entity_id: button.dormitorio_ventilador_de_techo_modo_noche
+    - if: "{{ modo in ['calida', 'blanca'] }}"
+      then:
+        - delay:
+            milliseconds: 600
+        - repeat:
+            count: "{{ 2 if modo == 'calida' else 3 }}"
+            sequence:
+              - action: button.press
+                target:
+                  entity_id: button.dormitorio_ventilador_de_techo_cambiar_color
+              - delay:
+                  milliseconds: 450

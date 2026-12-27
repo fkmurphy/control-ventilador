@@ -1,0 +1,35 @@
+#!/usr/bin/env -S uv run --quiet --no-project --python 3.13 --with mpremote python
+import subprocess
+import sys
+from glob import glob
+from pathlib import Path
+
+from comandos import COMANDOS
+
+CARPETA = Path(__file__).resolve().parent
+
+
+def mpremote(*argumentos):
+    puertos = glob("/dev/cu.usbserial-*")
+    if len(puertos) != 1:
+        sys.exit(f"Esperaba una sola ESP32 conectada y encontré {len(puertos)}: {' '.join(puertos)}")
+    comando = [sys.executable, "-m", "mpremote", "connect", puertos[0], "sleep", "2", *argumentos]
+    try:
+        sys.exit(subprocess.run(comando).returncode)
+    except KeyboardInterrupt:
+        sys.exit("\nListo.")
+
+
+acciones = [argumento for argumento in sys.argv[1:] if argumento != "--paquete"]
+modulo = "ventilador_paquete_esp32" if "--paquete" in sys.argv else "ventilador_esp32"
+if acciones == ["--instalar"]:
+    archivos = ("identidad.py", "comandos.py", "ventilador_esp32.py", "ventilador_paquete_esp32.py", "capturar_esp32.py", "escuchar_esp32.py")
+    mpremote("fs", "cp", *(str(CARPETA / archivo) for archivo in archivos), ":")
+if acciones == ["escuchar"]:
+    mpremote("exec", "import escuchar_esp32; escuchar_esp32.principal()")
+desconocidas = [accion for accion in acciones if accion not in COMANDOS]
+if desconocidas or not acciones:
+    if desconocidas:
+        print("No conozco:", " ".join(desconocidas))
+    sys.exit("Acciones: " + " ".join(COMANDOS) + "\nPara oír el control original: escuchar")
+mpremote("exec", f"import time, {modulo} as v\nfor a in {acciones!r}:\n    v.enviar(a)\n    time.sleep_ms(700)")

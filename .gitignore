@@ -1,0 +1,8 @@
+respaldo-esp32/
+secrets.yaml
+identidad.py
+codigos.csv
+__pycache__/
+.esphome/
+*.bin
+.DS_Store

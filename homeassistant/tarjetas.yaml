@@ -1,0 +1,80 @@
+- type: tile
+  entity: fan.dormitorio_ventilador_de_techo
+  name: Ventilador
+  icon: mdi:ceiling-fan
+  color: cyan
+  state_content: state
+  features_position: inline
+  features:
+    - type: fan-speed
+  grid_options:
+    columns: 12
+    rows: 1
+
+- type: glance
+  show_state: false
+  state_color: false
+  columns: 5
+  grid_options:
+    columns: 12
+  entities:
+    - entity: switch.dormitorio_ventilador_de_techo_luz
+      name: Prender
+      icon: mdi:lightbulb-on
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.ventilador_luz
+        data:
+          variables:
+            modo: prender
+      hold_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.dormitorio_ventilador_de_techo_corregir_estado_de_la_luz
+    - entity: switch.dormitorio_ventilador_de_techo_luz
+      name: Apagar
+      icon: mdi:lightbulb-off
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.ventilador_luz
+        data:
+          variables:
+            modo: apagar
+    - entity: button.dormitorio_ventilador_de_techo_modo_noche
+      name: Noche
+      icon: mdi:weather-night
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.ventilador_luz
+        data:
+          variables:
+            modo: noche
+    - entity: script.ventilador_luz
+      name: Blanca
+      icon: mdi:snowflake
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.ventilador_luz
+        data:
+          variables:
+            modo: blanca
+    - entity: script.ventilador_luz
+      name: Cálida
+      icon: mdi:fire
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.ventilador_luz
+        data:
+          variables:
+            modo: calida
